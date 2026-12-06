@@ -311,8 +311,8 @@ def _fallback_png():
     d.rectangle([0, 0, W, 78], fill=NAVY)
     d.text((24, 10), "THE WORLD IN ONE PAGE", font=F_MAST, fill=(255, 255, 255))
     d.text((24, 58), "SUNDAY 6 DECEMBER 2026", font=F_DATE, fill=GOLD)
-    d.text((W - 24 - d.textlength("AS AT 15:35 UTC", font=F_DATE), 58),
-           "AS AT 15:35 UTC", font=F_DATE, fill=(255, 255, 255))
+    d.text((W - 24 - d.textlength("AS AT 09:51 UTC", font=F_DATE), 58),
+           "AS AT 09:51 UTC", font=F_DATE, fill=(255, 255, 255))
     d.rectangle([0, 78, W, 100], fill=GOLD)
     d.text((24, 82), "30 STORIES  •  6 CONTINENTS  •  ALL FROM 6 DEC 2026",
            font=F_STRIP, fill=NAVY)
@@ -426,8 +426,8 @@ def _fallback_png():
         ("EUROPE", "05, 13, 22, 23, 25", BLUE),
         ("AFRICA", "07", GREEN),
         ("MIDDLE EAST", "01, 02, 10, 14, 15, 16, 17", RED),
-        ("ASIA", "04, 06, 26, 27, 30", ORANGE),
-        ("OCEANIA", "08", TEAL),
+        ("ASIA", "04, 06, 26, 27", ORANGE),
+        ("OCEANIA", "08, 30", TEAL),
         ("MARKETS", "09, 19, 20", PURPLE),
     ]
     bw2 = (W - 48 - 7 * 6) // 8
@@ -449,7 +449,7 @@ def _fallback_png():
     d.text((24, y0), "DATE CHECK — LEFT OUT, NOT 6 DEC:",
            font=F_TL_H, fill=RED)
     d.text((24, y0 + 15),
-           "Papua riots, 64 killed (reported 5 Dec) • China satellite-weapon test (Oct test, reported 1 Dec) • Europa Clipper flyby (date not verified).",
+           "Papua riots, 64 killed (reported 5 Dec) • China satellite-weapon test (Oct test, reported 6 Dec) • Europa Clipper flyby (date not verified).",
            font=F_FOOT, fill=GREY)
     d.text((24, y0 + 30),
            "All 30 stories above were first reported on Sunday 6 December 2026 (UTC) or on that day's news round-ups. Sources on every item.",
@@ -490,7 +490,7 @@ def fit_lines(d, text, f, width, max_lines):
 LEADS = [
     (1, "5 TANKERS", RED, "MIDDLE EAST",
      "FIVE TANKERS ABLAZE IN THE STRAIT OF HORMUZ",
-     "Iran's navy says five oil tankers caught fire and exploded east of the strait while transferring crude between vessels, on a vital oil shipping lane.",
+     "Iran's navy says five oil tankers caught fire and exploded east of the strait; an Indian tanker with 33 sailors was also hit, no casualties.",
      "Iranian Navy", "CONFIRMED", "ship"),
     (2, "F-16 DOWN", BLUE, "MIDDLE EAST",
      "US F-16 DOWN NEAR HORMUZ; FRIENDLY FIRE PROBED",
@@ -498,16 +498,16 @@ LEADS = [
      "AP / WSJ", "REPORTED", "plane"),
     (3, "1ST IN 65 YRS", PURPLE, "USA",
      "FORT HOOD GUNMAN EXECUTED BY FIRING SQUAD",
-     "Nidal Hasan, who killed 13 at Fort Hood in 2009, was executed on Saturday: the first US military execution in 65 years, first by firing squad since 1945.",
+     "Nidal Hasan, who killed 13 at Fort Hood in 2009, was executed on Saturday, the first US military execution since 1961; his last appeal failed.",
      "AP", "CONFIRMED", "scale"),
 ]
 
 MEDIUM = [
     (4, "8 KILLED", RED, "ASIA", "GUNMEN HIT PAKISTAN MINE",
-     "Militants stormed Barrick's Reko Diq camp; 8 killed, incl. 3 foreigners. 1,000+ rescued.",
+     "Militants hit Reko Diq camp; 8 hostages killed, incl. 1 Australian. All attackers dead.",
      "CNN", "CONFIRMED", "mine"),
     (5, "123 DRONES", ORANGE, "EUROPE", "RUSSIA FIRES 123 DRONES AT UKRAINE",
-     "Overnight: 123 drones, 25 missiles, 36 sites hit; 4 killed. All 25 missiles downed.",
+     "Overnight: 123 drones, 25 missiles; 12 dead, Kaniv dam targeted. 36 sites hit.",
      "Ukr. Air Force", "CONFIRMED", "drone"),
     (6, "26 KILLED", RED, "ASIA", "TUNNEL FIRE KILLS 26 IN CHINA",
      "A truck tyre caught fire in Jikeng Tunnel, trapping a bus. 26 dead, 10 hurt.",
@@ -519,11 +519,11 @@ MEDIUM = [
      "Inland towns over 40C Sunday; Maree 47C, Birdsville 45C. Extreme fire danger.",
      "ABC News", "CONFIRMED", "sun"),
     (9, "$41,985", PURPLE, "MARKETS", "BITCOIN SLIDES BELOW $42,000",
-     "Bitcoin fell below $42,000, first time in almost three years, on encryption fears.",
+     "Bitcoin slid below $45,000, touching $41,400, its lowest in two years on encryption fears.",
      "Bloomberg", "CONFIRMED", "bitcoin"),
-    (10, "11,130 TENTS", TEAL, "MIDDLE EAST", "GAZA FLOODS SWAMP TENT CAMPS",
-     "Rain flooded 12 camps; 11,130 more tents damaged, 3,816 families hit.",
-     "Xinhua", "CONFIRMED", "tent"),
+    (10, "HAMAS CHIEF", RED, "MIDDLE EAST", "ISRAEL SAYS IT KILLED HAMAS MILITARY CHIEF",
+     "Israel says a strike overnight killed Nafez Sabih, chief of Hamas's Al-Qassam Brigades.",
+     "AP", "REPORTED", "drone"),
     (11, "-6,000 JOBS", BLUE, "USA", "US SHEDS 6,000 JOBS IN NOVEMBER",
      "Payrolls fell 6,000 in November, missing a 90,000 forecast; jobless rate 4.0%.",
      "BLS", "CONFIRMED", "briefcase"),
@@ -536,11 +536,11 @@ MEDIUM = [
 ]
 
 ALSO = [
-    (14, "Israel asks UN to bring Syria talks forward", "Jerusalem Post"),
+    (14, "Gaza floods swamp tent camps; 11,130 tents damaged", "Xinhua"),
     (15, "Saudi defences down two Houthi drones over Riyadh", "Arab News"),
-    (16, "Hezbollah backers block Beirut roads for a fifth day", "Arab News"),
-    (17, "Syria awaits a new Israeli government for a security deal", "Arab News"),
-    (18, "Trump names Mike Waltz as White House press secretary", "AP"),
+    (16, "Hezbollah launches campaign as backers block Beirut roads", "Arab News"),
+    (17, "Eisenkot must form a government before Sunday deadline", "Arab News"),
+    (18, "Senators hopeful of deal to avoid shutdown by Dec 11", "JPost"),
     (19, "MI6: over 600,000 Russian troops killed in Ukraine", "AP"),
     (20, "OpenAI and Anthropic join call to fix encryption", "AP"),
     (21, "Indiana beats UCLA 31-21 to win the Big Ten title", "AP"),
@@ -551,8 +551,8 @@ ALSO = [
     (26, "Japan eyes household support worth up to $18.8bn a year", "Reuters"),
     (27, "'China' hackers used AI to breach US agencies", "Reuters"),
     (28, "Mangione: 'I'm not a hero,' he apologises for killing", "AP"),
-    (29, "Brazil's Lula has a cancerous skin lesion removed", "AP"),
-    (30, "Indonesia: HIV treatment coverage jumps by nearly 50%", "UN News"),
+    (29, "Ecuador floods kill one, three missing as El Niño builds", "Al Jazeera"),
+    (30, "Meta cut 1.5m teen accounts in year one of Australia ban", "Reuters"),
 ]
 
 NUMBERS = [("5", "TANKERS ABLAZE"), ("26", "KILLED IN TUNNEL"),
@@ -626,25 +626,31 @@ def draw_scene_plane(d, x, y, w, h):
     d.rectangle([x + 112, y + h - 22, x + 128, y + h - 14], fill=(178, 24, 24))
 
 def draw_scene_scale(d, x, y, w, h):
+    # courthouse: pediment, columns, doorway and steps.
+    # Every shape stays inside [x, y, x+w, y+h] so nothing can cover the
+    # source line below the scene strip (the old scales' pans dipped 4px
+    # past the strip and hid the date line).
     d.rectangle([x, y, x + w, y + h], fill=(235, 225, 200))
     d.rectangle([x, y, x + w, y + h], outline=(120, 100, 60), width=1)
-    cx = x + w // 2 - 30
-    # columns
-    d.rectangle([x + 8, y + 6, x + 16, y + h - 4], fill=(120, 100, 60))
-    d.rectangle([x + w - 16, y + 6, x + w - 8, y + h - 4], fill=(120, 100, 60))
-    # big scales, centred
     bx = x + w // 2
-    d.rectangle([bx - 3, y + 6, bx + 3, y + h - 8], fill=(16, 32, 64))
-    d.rectangle([bx - 52, y + 10, bx + 52, y + 14], fill=(16, 32, 64))
-    d.ellipse([bx - 6, y + 2, bx + 6, y + 14], fill=(255, 200, 40))
-    for sx in (bx - 52, bx + 52):
-        d.line([(sx, y + 14), (sx - 14, y + 34)], fill=(16, 32, 64), width=2)
-        d.line([(sx, y + 14), (sx + 14, y + 34)], fill=(16, 32, 64), width=2)
-        d.arc([sx - 16, y + 30, sx + 16, y + 48], 0, 180, fill=(178, 24, 24), width=3)
-    d.rectangle([bx - 26, y + h - 8, bx + 26, y + h - 4], fill=(16, 32, 64))
-    # gavel, bottom right
-    d.rectangle([x + w - 58, y + h - 18, x + w - 28, y + h - 10], fill=(120, 70, 20))
-    d.line([(x + w - 52, y + h - 14), (x + w - 20, y + h - 30)], fill=(120, 70, 20), width=4)
+    # pediment triangle with a gold disc
+    d.polygon([(x + 16, y + 15), (bx, y + 3), (x + w - 16, y + 15)], fill=(16, 32, 64))
+    d.ellipse([bx - 5, y + 6, bx + 5, y + 14], fill=(255, 200, 40))
+    # entablature bar
+    d.rectangle([x + 16, y + 15, x + w - 16, y + 19], fill=(120, 100, 60))
+    # columns (gap in the middle is the doorway)
+    step = (w - 48 - 10) // 4
+    for i in range(5):
+        if i == 2:
+            continue
+        cx0 = x + 24 + i * step
+        d.rectangle([cx0, y + 19, cx0 + 10, y + h - 10], fill=(253, 248, 232),
+                    outline=(120, 100, 60), width=1)
+    # doorway
+    d.rectangle([bx - 9, y + 22, bx + 9, y + h - 10], fill=(16, 32, 64))
+    # steps
+    d.rectangle([x + 10, y + h - 10, x + w - 10, y + h - 7], fill=(120, 100, 60))
+    d.rectangle([x + 6, y + h - 7, x + w - 6, y + h - 4], fill=(90, 75, 45))
 
 def icon_mine(d, x, y, s=28):
     d.ellipse([x + 4, y + 8, x + s - 4, y + s - 2], fill=(255, 200, 40), outline=(16, 32, 64), width=2)
@@ -737,8 +743,8 @@ def main():
     d.rectangle([0, 0, W, 78], fill=NAVY)
     d.text((24, 10), "THE WORLD IN ONE PAGE", font=F_MAST, fill=(255, 255, 255))
     d.text((24, 58), "SUNDAY 6 DECEMBER 2026", font=F_DATE, fill=GOLD)
-    d.text((W - 24 - d.textlength("AS AT 15:35 UTC", font=F_DATE), 58),
-           "AS AT 15:35 UTC", font=F_DATE, fill=(255, 255, 255))
+    d.text((W - 24 - d.textlength("AS AT 09:51 UTC", font=F_DATE), 58),
+           "AS AT 09:51 UTC", font=F_DATE, fill=(255, 255, 255))
     d.rectangle([0, 78, W, 100], fill=GOLD)
     d.text((24, 82), "30 STORIES  •  6 CONTINENTS  •  ALL FROM 6 DEC 2026",
            font=F_STRIP, fill=NAVY)
@@ -852,8 +858,8 @@ def main():
         ("EUROPE", "05, 13, 22, 23, 25", BLUE),
         ("AFRICA", "07", GREEN),
         ("MIDDLE EAST", "01, 02, 10, 14, 15, 16, 17", RED),
-        ("ASIA", "04, 06, 26, 27, 30", ORANGE),
-        ("OCEANIA", "08", TEAL),
+        ("ASIA", "04, 06, 26, 27", ORANGE),
+        ("OCEANIA", "08, 30", TEAL),
         ("MARKETS", "09, 19, 20", PURPLE),
     ]
     bw2 = (W - 48 - 7 * 6) // 8
@@ -875,7 +881,7 @@ def main():
     d.text((24, y0), "DATE CHECK — LEFT OUT, NOT 6 DEC:",
            font=F_TL_H, fill=RED)
     d.text((24, y0 + 15),
-           "Papua riots, 64 killed (reported 5 Dec) • China satellite-weapon test (Oct test, reported 1 Dec) • Europa Clipper flyby (date not verified).",
+           "Papua riots, 64 killed (reported 5 Dec) • China satellite-weapon test (Oct test, reported 6 Dec) • Europa Clipper flyby (date not verified).",
            font=F_FOOT, fill=GREY)
     d.text((24, y0 + 30),
            "All 30 stories above were first reported on Sunday 6 December 2026 (UTC) or on that day's news round-ups. Sources on every item.",
