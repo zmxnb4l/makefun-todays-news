@@ -1,0 +1,11 @@
+{
+  "bounty": "Today's News in One Image: sum up Sunday 6 December 2026 in a single page",
+  "bounty_url": "https://make.fun/bounty/u-nenkmaulana98-ops-today-s-news-in-one-image-sum-up-b7b495f1",
+  "slug": "u-nenkmaulana98-ops-today-s-news-in-one-image-sum-up-b7b495f1",
+  "repo": "zmxnb4l/makefun-todays-news",
+  "entry": "entry.png — dense 30-story newspaper page summing up Sunday 6 December 2026 world news",
+  "program": "main.py",
+  "output": "/output/entry.png",
+  "run_at": "2026-12-06T14:52:00+08:00",
+  "status": "ok"
+}
